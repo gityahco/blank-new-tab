@@ -1,0 +1,20 @@
+name: Release Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package extension
+        run: zip -r blank-new-tab.zip blank.html manifest.json
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: blank-new-tab.zip
